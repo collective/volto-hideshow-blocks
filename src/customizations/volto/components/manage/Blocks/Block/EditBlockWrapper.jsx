@@ -7,6 +7,7 @@ import React from 'react';
 import { Icon } from '@plone/volto/components';
 import {
   blockHasValue,
+  buildStyleClassNamesExtenders,
   buildStyleClassNamesFromData,
   buildStyleObjectFromData,
 } from '@plone/volto/helpers';
@@ -73,7 +74,12 @@ const EditBlockWrapper = (props) => {
     ? data.required
     : includes(config.blocks.requiredBlocks, type);
 
-  const classNames = buildStyleClassNamesFromData(data.styles);
+  const classNames = buildStyleClassNamesExtenders({
+    block,
+    content: properties,
+    data,
+    classNames: buildStyleClassNamesFromData(data.styles),
+  });
   const style = buildStyleObjectFromData(data.styles);
 
   // We need to merge the StyleWrapper styles with the draggable props from b-D&D
